@@ -96,6 +96,14 @@
 	\ifbool{showpagenumbers}{\fancyfoot[C]{\thepage}}{\fancyfoot[C]{}}
 }
 
+\fancypagestyle{nopagenum}{%
+	\renewcommand{\headrulewidth}{0pt}
+	\fancyhf{}
+	\fancyhead[L]{\small \scshape Il Chubby Babi}
+	\fancyhead[R]{\small \scshape Bruno's recipe book}
+	\fancyfoot[C]{}
+}
+
 \newlength{\AbsoluteWidth}
 \setlength{\AbsoluteWidth}{17cm} % Change this to your desired absolute width
 
@@ -199,17 +207,24 @@
 % --------------------------------
 \begin{titlepage}
     \centering
-    \vspace*{3cm}
+    \vspace*{-9cm}
+	\vfill
 
     {\Huge\scshape Il Chubby Babi}\\[0.3em]
     \rule{0.5\textwidth}{0.4pt}\\[1.5em]
 
-    {A \LaTeX \ cookbook by \Large Bruno Belotti}\\[0.5em]
+    {A \LaTeX \ cookbook by \large Bruno Belotti}\\[0.5em]
     {\itshape Last edited on \today}
-
     \vfill
 
+\newpage
+\thispagestyle{empty}
+\ % Empty page
+\newpage
+
+\thispagestyle{nopagenum}
 \vspace*{0.4cm}
+\vfill
 \begin{minipage}{1\textwidth}
 	\centering\itshape
 	I associate the beginning of my personal culinary journey with my very first year of undergraduate studies in Lausanne, Switzerland.
@@ -223,13 +238,8 @@
 	While I plan to add recipes to this cookbook indefinitely, I hope that you will enjoy its current repertoire. \linebreak
 \end{minipage}
 
-    \vspace*{3cm}
-    
-\par
-{\blfootnote{\normalfont\raggedright
-		Current and future goals: Finish transferring recipes from the physical book; at the request of Bailee Zinzer, I aim to specify gluten-free alternatives for suitable recipes.}
-\par}
-    	
+%    \vspace*{3cm}
+    \vfill
 \end{titlepage}
 
 % ------------------------------------
@@ -246,6 +256,7 @@
 
 \vspace{1cm}
 \noindent \footnotesize \scalebox{1.3}{\noGF} \ Cannot be made Gluten Free. All other recipes are either naturally gluten free or can be made so by substituting flour ingredients with a 1:1 GF alternative. 
+
 \vfill
 \clearpage
 
